@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* ─── Variables globales ──────────────────────────────────────────────────── */
+:root {
+  --bg-deep: #0A0A0F;
+  --bg-charcoal: #141420;
+  --accent-lavender: #9B8EC4;
+  --accent-violet: #6B5FA0;
+  --text-off-white: #F0EDE8;
+  --text-muted: #8A8A9A;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ─── Base ────────────────────────────────────────────────────────────────── */
+#root { height: 100%; box-sizing: border-box; }
+
+html, body {
+  overflow: hidden;
+  height: 100dvh;
+  width: 100%;
+  position: fixed;
+}
+
+body {
+  background-color: #000;
+  color: var(--text-off-white);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Stars background (dark only) ───────────────────────────────────────── */
+.stars-bg {
+  background-color: var(--bg-deep);
+  background-image:
+    radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
+    radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px),
+    radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 3px);
+  background-size: 550px 550px, 350px 350px, 250px 250px;
+  background-position: 0 0, 40px 60px, 130px 270px;
+}
+
+/* ─── Scrollbar dark ──────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--bg-charcoal); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-violet); }
+
+.font-serif { font-family: 'Playfair Display', serif; }
+
+
+/* ══════════════════════════════════════════════════════════════════════════
+   LIGHT MODE — Lait d'ivoire
+   Appliqué via <html class="light"> (géré par AppContext)
+   ► Aucun composant à modifier : tout est géré ici.
+══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Body & fond ── */
+html.light body      { background-color: #FAF7F4; color: #2A2320; }
+html.light .stars-bg { background-image: none !important; background-color: #FAF7F4 !important; }
+
+/* ── Backgrounds midnight ── */
+html.light .bg-midnight        { background-color: #FAF7F4 !important; }
+html.light .bg-midnight\/40    { background-color: rgba(250,247,244,0.4) !important; }
+html.light .bg-midnight\/60    { background-color: rgba(250,247,244,0.6) !important; }
+html.light .bg-midnight\/80    { background-color: rgba(250,247,244,0.8) !important; }
+
+/* ── Backgrounds charcoal ── */
+html.light .bg-charcoal        { background-color: #F0EAE4 !important; }
+html.light .bg-charcoal\/30    { background-color: rgba(255,255,255,0.5) !important; }
+html.light .bg-charcoal\/40    { background-color: rgba(255,255,255,0.75) !important; }
+html.light .bg-charcoal\/50    { background-color: rgba(255,255,255,0.9) !important; }
+html.light .bg-charcoal\/60    { background-color: rgba(240,234,228,0.9) !important; }
+html.light .bg-charcoal\/90    { background-color: rgba(240,234,228,0.95) !important; }
+
+/* ── Backgrounds white opacity ── */
+html.light .bg-white\/3        { background-color: rgba(42,35,32,0.03) !important; }
+html.light .bg-white\/5        { background-color: rgba(42,35,32,0.05) !important; }
+html.light .bg-white\/10       { background-color: rgba(42,35,32,0.08) !important; }
+html.light .hover\:bg-white\/3:hover  { background-color: rgba(42,35,32,0.04) !important; }
+html.light .hover\:bg-white\/10:hover { background-color: rgba(42,35,32,0.08) !important; }
+
+/* ── Overlay modale ── */
+html.light .bg-black\/70       { background-color: rgba(42,35,32,0.55) !important; }
+
+/* ── Texte ── */
+html.light .text-white         { color: #2A2320 !important; }
+html.light .text-offwhite      { color: #2A2320 !important; }
+html.light .text-offwhite\/80  { color: rgba(42,35,32,0.8) !important; }
+html.light .text-offwhite\/60  { color: rgba(42,35,32,0.6) !important; }
+html.light .text-muted         { color: #6B5548 !important; }
+html.light .text-muted\/30     { color: rgba(107,85,72,0.3) !important; }
+html.light .text-muted\/40     { color: rgba(107,85,72,0.4) !important; }
+html.light .text-muted\/50     { color: rgba(107,85,72,0.5) !important; }
+
+/* ── Placeholders ── */
+html.light .placeholder\:text-muted\/50::placeholder { color: rgba(107,85,72,0.5) !important; }
+html.light .placeholder\:text-muted\/30::placeholder { color: rgba(107,85,72,0.3) !important; }
+
+/* ── Borders ── */
+html.light .border-white\/5    { border-color: rgba(160,142,132,0.2) !important; }
+html.light .border-white\/8    { border-color: rgba(160,142,132,0.25) !important; }
+html.light .border-white\/10   { border-color: rgba(160,142,132,0.3) !important; }
+html.light .divide-white\/5 > * + * { border-color: rgba(160,142,132,0.18) !important; }
+
+/* ── SVG Timer track ── */
+html.light .text-charcoal      { color: rgba(160,142,132,0.35) !important; }
+
+/* ── Inputs & textareas ── */
+html.light input,
+html.light textarea             { color: #2A2320 !important; caret-color: #9B8EC4; }
+
+/* ── Scrollbar ── */
+html.light ::-webkit-scrollbar-track { background: #F0EAE4; }
+html.light ::-webkit-scrollbar-thumb { background: #A08E84; }
+html.light ::-webkit-scrollbar-thumb:hover { background: #8B7AB8; }
+
+/* ── Nav ── */
+html.light nav {
+  box-shadow: 0 -2px 20px rgba(107,85,72,0.08);
+  border-color: rgba(160,142,132,0.25) !important;
+}
+
+/* ── RoutineExecution footer ── */
+html.light .border-t.border-white\/5.bg-midnight\/80 {
+  background-color: rgba(250,247,244,0.92) !important;
+}
+
+/* ── Hover ── */
+html.light .hover\:bg-lavender\/20:hover { background-color: rgba(155,142,196,0.15) !important; }
+html.light .group:hover .group-hover\:text-lavender\/80 { color: rgba(155,142,196,0.9) !important; }
+
+/* ── Boutons fond lavande → texte blanc ── */
+html.light .bg-lavender { color: #ffffff !important; }
+
+/* ── Journal — bouton soir → texte indigo lisible ── */
+html.light .text-indigo-200 { color: #6B72B8 !important; }
